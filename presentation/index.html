@@ -226,45 +226,31 @@
   </aside>
 </section>
 
-<!-- ============ 8 · DEMO (↓ = recorded backup) ============ -->
-<section>
-<section data-speaker="Pablo" data-time="70">
-  <p class="kicker"><span class="num">08</span> Live demo</p>
-  <h2>Three things to watch.</h2>
-  <div class="term">
-    <div class="term-bar"><i></i><i></i><i></i><span>final/ — terminal</span></div>
-    <div class="term-body">
-      <div class="cmd"><span class="ps">$</span> python -m budget_manager --file data/invalid_every_rule.csv check
-        <p class="out">→ all <b>17</b> broken rows, each with every rule it breaks · exit code <b>3</b></p></div>
-      <div class="cmd"><span class="ps">$</span> python -m budget_manager --file data/sample_transactions.csv summary --month 2026-10 --category food
-        <p class="out">→ food = <b>17.06%</b> of October EUR expenses, not 100%</p></div>
-      <div class="cmd"><span class="ps">$</span> python -m budget_manager --file demo.csv
-        <p class="out">→ menu: add <b>18.50 food</b>, list it · then try <b>18,50</b> and see the message</p></div>
+<!-- ============ 8 · DEMO (video of the real program, 60 s) ============ -->
+<section data-speaker="Pablo" data-time="70" class="rec-slide">
+  <div class="demo-head">
+    <div>
+      <p class="kicker"><span class="num">08</span> Demo</p>
+      <h2>See it run.</h2>
     </div>
+    <ol class="demo-steps" id="demo-steps">
+      <li data-step="1"><b>1</b> Check: 17 errors found</li>
+      <li data-step="2"><b>2</b> Share: 17.06%, not 100%</li>
+      <li data-step="3"><b>3</b> Menu: 18,50 explained</li>
+    </ol>
   </div>
-  <aside class="notes">
-    PABLO · 70 s. The runner is already waiting in the terminal (presentation/demo/run_demo.py; full script in DEMO_SCRIPT.md).
-    Say "Let's see it running", then Alt+Tab / Cmd+Tab to the terminal.
-    ENTER, step 1, check: "Every broken row, with every rule it breaks. The file is untouched, and exit code 3 tells a script there were bad rows."
-    ENTER, step 2, summary: "Food is 17 percent of October's euro spending, not 100 percent, because we divide by all of that month's expenses."
-    ENTER, step 3, menu: type 1, 18.50, Enter, food, Enter, Enter, then 2 to list: "The same rules as the commands." Then 1, 18,50, Enter, food, Enter, Enter: "Rejected, and it tells you why: 18,50 could mean 18.50 or 1850." Then 0.
-    ENTER, switch back to the slides, press RIGHT for the takeaway.
-    If anything fails: come back here and press DOWN. The recording of this exact run plays by itself.
-  </aside>
-  <p class="hint">↓ recorded run, if the live demo fails</p>
-</section>
-<section data-speaker="Pablo" data-time="0" class="rec-slide">
-  <p class="kicker"><span class="num">08</span> Demo · recorded run of the final version</p>
   <div class="term rec">
-    <div class="term-bar"><i></i><i></i><i></i><span>final/ — recorded with the real program</span></div>
+    <div class="term-bar"><i></i><i></i><i></i><span>final/ · recorded with the real program</span></div>
     <div id="demo-player"></div>
   </div>
   <aside class="notes">
-    BACKUP ONLY: use if the live demo fails. It starts playing by itself (Space = pause/play, the bar at the bottom = jump).
-    Narrate the same three points while it plays: 1) all 17 broken rows, exit code 3; 2) food is 17.06% of October EUR, not 100%; 3) the menu adds 18.50, then rejects 18,50 with the reason.
-    Then press RIGHT to go to the takeaway.
+    PABLO · 70 s. The video starts by itself when this slide opens and lasts 60 s. Talk over it; the labels at the top light up with each step. Click the video to pause it (do not press Space: that goes to the next slide).
+    STEP 1 (0:00, check on the 17-error file): "We give it a file with 17 deliberate mistakes. It lists every broken row, with every rule it breaks, and never changes the file. The exit code is 3, so a script knows there were bad rows."
+    STEP 2 (0:18, summary for October, food): "Here we filter on food. Food is 17 percent of October's euro spending, not 100 percent, because we divide by all of that month's expenses. Euros and dollars are never added together."
+    STEP 3 (0:36, the menu): "The menu uses the same rules. We add 18.50 for food and list it. Now we type 18,50 with a comma: it's rejected, and the message says why, it could mean 18.50 or 1850."
+    Then press RIGHT for the takeaway.
+    If the professor asks to see it live: the terminal is ready with presentation/demo/run_demo.py (see DEMO_SCRIPT.md); press Enter for each step.
   </aside>
-</section>
 </section>
 
 <!-- ============ 9 · CLOSE ============ -->
@@ -380,16 +366,38 @@ currency category  spent  total_expenses  share_pct
     plugins: [RevealNotes]
   });
 
-  // The recorded demo: created on first visit, plays while its slide is shown, pauses when you leave.
+  // The demo video: created on first visit, resumes when you come back, pauses when you leave.
+  // The labels above it light up with the markers in the recording (one per step).
   let demoPlayer = null;
+  const steps = [...document.querySelectorAll('#demo-steps li')];
+  const markTimes = window.DEMO_CAST.split('\n').slice(1).filter(Boolean).map(JSON.parse)
+    .filter(e => e[1] === 'm').map(e => e[0]);
+  function lightStep(t) {
+    let current = 0;
+    markTimes.forEach((m, i) => { if (t >= m) current = i + 1; });
+    steps.forEach((li, i) => { li.classList.toggle('on', i + 1 === current); li.classList.toggle('done', i + 1 < current); });
+  }
+  setInterval(async () => {
+    if (demoPlayer && document.querySelector('.present.rec-slide')) lightStep(await demoPlayer.getCurrentTime());
+  }, 200);
   function onSlide(slide) {
     const onRec = slide.classList.contains('rec-slide');
     if (onRec && !demoPlayer) {
       demoPlayer = AsciinemaPlayer.create({ data: window.DEMO_CAST }, document.getElementById('demo-player'), {
-        fit: 'both', idleTimeLimit: 1.5, speed: 1.25, terminalFontFamily: "'JetBrains Mono', monospace",
+        fit: 'both', terminalFontFamily: "'JetBrains Mono', monospace",
         theme: 'deck', controls: true, autoPlay: true, preload: true
       });
       window.demoPlayer = demoPlayer;
+      // click the video to pause / play (Space would go to the next slide)
+      let playing = true;
+      demoPlayer.addEventListener('play', () => { playing = true; });
+      demoPlayer.addEventListener('playing', () => { playing = true; });
+      demoPlayer.addEventListener('pause', () => { playing = false; });
+      demoPlayer.addEventListener('ended', () => { playing = false; });
+      document.getElementById('demo-player').addEventListener('click', e => {
+        if (e.target.closest('.ap-control-bar')) return;  // the player's own buttons
+        playing ? demoPlayer.pause() : demoPlayer.play();
+      });
     } else if (demoPlayer) {
       onRec ? demoPlayer.play() : demoPlayer.pause();
     }

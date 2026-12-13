@@ -16,7 +16,7 @@ const path = require('path');
   await page.goto('file://' + path.join(here, 'index.html'));
   await page.waitForFunction(() => window.Reveal && Reveal.isReady());
   await page.addStyleTag({ content: '.reveal .controls, .reveal .progress { display: none !important; } @page { size: 1280px 720px; margin: 0; } html, body { width: 1280px; height: 720px; overflow: hidden; }' });
-  // every slide, including the recorded demo that sits under slide 8 (h = across, v = down)
+  // every slide (h = across, v = down)
   const slides = await page.evaluate(() => Reveal.getSlides().map(s => Reveal.getIndices(s)));
   const total = slides.length;
   const parts = [];
@@ -25,8 +25,8 @@ const path = require('path');
     await page.evaluate(([h, v]) => Reveal.slide(h, v, 99), [h, v]);
     await page.waitForTimeout(1500); // let the animations finish
     if (await page.evaluate(() => !!document.querySelector('.present.rec-slide'))) {
-      // a PDF can't play the recording: show it paused right after the check output
-      await page.evaluate(() => window.demoPlayer.seek(16).then(() => window.demoPlayer.pause()));
+      // a PDF can't play the video: show it paused on the full check output (step 1)
+      await page.evaluate(() => window.demoPlayer.seek(15).then(() => window.demoPlayer.pause()));
       await page.waitForTimeout(1500);
     }
     const file = path.join(tmp, String(i).padStart(2, '0') + '.pdf');

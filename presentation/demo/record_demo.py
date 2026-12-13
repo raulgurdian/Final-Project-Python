@@ -33,30 +33,37 @@ def pump(sec):
 def type_(text, enter=True, cps=0.045):
     for ch in text:
         child.send(ch)
-        pump(cps + random.uniform(0, 0.04))
+        pump(cps + random.uniform(0, cps))
     if enter:
-        pump(0.35)
+        pump(0.25)
         child.send("\r")
 
 pump(0.8)
 child.send("clear\r"); pump(0.5); events.clear(); t0 = time.time()  # start on a clean screen
-child.send("\r"); pump(0.6)
+child.send("\r"); pump(0.3)
 
-type_("# 1. Check a file with 17 deliberate errors"); pump(0.5)
-type_("python -m budget_manager --file data/invalid_every_rule.csv check"); pump(4.5)
-type_("echo \"exit code: $?\""); pump(2.5)
-type_("clear"); pump(0.6)
+def marker(label):
+    events.append([round(time.time() - t0, 3), "m", label])
 
-type_("# 2. Food's share of October spending, with a filter"); pump(0.5)
-type_("python -m budget_manager --file data/sample_transactions.csv summary --month 2026-10 --category food"); pump(5)
-type_("clear"); pump(0.6)
+FAST = 0.012  # comments and 'clear' are typed quickly
+marker("1")
+type_("# 1. Check a file with 17 deliberate errors", cps=FAST); pump(0.2)
+type_("python -m budget_manager --file data/invalid_every_rule.csv check", cps=0.025); pump(5.0)
+type_("echo \"exit code: $?\"", cps=0.03); pump(1.8)
+type_("clear", cps=FAST); pump(0.3)
 
-type_("# 3. The menu, then a decimal comma"); pump(0.5)
-type_("python -m budget_manager --file demo.csv"); pump(1.6)
-for answer, wait in [("1", 0.7), ("18.50", 0.6), ("", 0.5), ("food", 0.6), ("", 0.5), ("", 1.6),
-                     ("2", 2.6), ("1", 0.7), ("18,50", 0.6), ("", 0.5), ("food", 0.6), ("", 0.5), ("", 3.2),
-                     ("0", 1.2)]:
-    type_(answer, cps=0.09); pump(wait)
+marker("2")
+type_("# 2. Food's share of October spending, with a filter", cps=FAST); pump(0.2)
+type_("python -m budget_manager --file data/sample_transactions.csv summary --month 2026-10 --category food", cps=0.018); pump(6.0)
+type_("clear", cps=FAST); pump(0.3)
+
+marker("3")
+type_("# 3. The menu, then a decimal comma", cps=FAST); pump(0.2)
+type_("python -m budget_manager --file demo.csv", cps=0.03); pump(1.4)
+for answer, wait in [("1", 0.5), ("18.50", 0.4), ("", 0.3), ("food", 0.4), ("", 0.3), ("", 1.4),
+                     ("2", 2.4), ("1", 0.5), ("18,50", 0.4), ("", 0.3), ("food", 0.4), ("", 0.3), ("", 4.0),
+                     ("0", 1.0)]:
+    type_(answer, cps=0.07); pump(wait)
 
 child.sendline("exit"); child.close()
 if os.path.exists(f"{FINAL}/demo.csv"):
@@ -64,6 +71,10 @@ if os.path.exists(f"{FINAL}/demo.csv"):
 # drop the trailing "exit" echo
 while events and "exit" in events[-1][2]:
     events.pop()
+# fit the slot in the talk: scale the timeline to TARGET seconds (about 1.2x, still easy to follow)
+TARGET = 60.0
+k = TARGET / events[-1][0] if events[-1][0] > TARGET else 1.0
+events = [[round(t * k, 3), kind, data] for t, kind, data in events]
 header = {"version": 2, "width": COLS, "height": ROWS, "timestamp": int(t0),
           "env": {"TERM": "xterm-256color", "SHELL": "/bin/bash"}}
 with open(OUT, "w") as f:
