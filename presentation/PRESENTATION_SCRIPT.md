@@ -1,4 +1,4 @@
-# Presentation script: 5 minutes
+# Group Budget Manager: presentation script (5 minutes)
 
 The whole talk, slide by slide: what to say, how long, and when to click.
 The same text is in the slide's speaker notes (press **S** in the deck).
@@ -35,7 +35,7 @@ About 150 words a minute: each 30-second slide is about 70 words. Practise with 
 
 *Say it while the title is up.*
 
-> "Good morning. We are Alifa, Eric, Leo, Nicolas, Pablo and Raul, and this is the final version of our budget manager."
+> "Good morning. We are Alifa, Eric, Leo, Nicolas, Pablo and Raul, and this is our Group Budget Manager."
 
 ## 1 · The short answer (30 s, 0:10 – 0:40)
 

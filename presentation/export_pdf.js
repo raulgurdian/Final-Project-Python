@@ -1,4 +1,4 @@
-// Rebuild Budget_Manager_Final_Presentation.pdf from index.html.
+// Rebuild Group_Budget_Manager_Presentation.pdf from index.html.
 // Each slide is printed exactly as it looks on screen (all steps shown), then the pages are joined.
 // Needs: Node.js with Playwright, and Python with pypdf (pip install pypdf).
 const { chromium } = require('playwright');
@@ -34,7 +34,7 @@ const path = require('path');
     parts.push(file);
   }
   await browser.close();
-  const out = path.join(here, 'Budget_Manager_Final_Presentation.pdf');
+  const out = path.join(here, 'Group_Budget_Manager_Presentation.pdf');
   execFileSync('python3', ['-c', 'import sys; from pypdf import PdfWriter; w = PdfWriter(); [w.append(f) for f in sys.argv[2:]]; w.write(sys.argv[1])', out, ...parts]);
   console.log(`Wrote ${out} (${total} pages)`);
 })();

@@ -3,7 +3,7 @@
 | File | What it is |
 |---|---|
 | `index.html` | The deck. Open it in Chrome, Edge or Firefox. It works **offline**: reveal.js and the fonts are in `lib/`. |
-| `Budget_Manager_Final_Presentation.pdf` | The same 15 slides as a PDF (the demo video as a still page), for Blackboard |
+| `Group_Budget_Manager_Presentation.pdf` | The same 15 slides as a PDF (the demo video as a still page), for Blackboard |
 | `Presentation_Script.pdf` | The whole talk as a PDF, to share with the group or print |
 | `PRESENTATION_SCRIPT.md` | The same script as text (edit this one): what to say on each slide, timing, clicks, and the live run if someone asks |
 | `demo/` | The demo video played on slide 8 (`demo.cast`), the script that records it, and the one-key live runner (`run_demo.py`) |

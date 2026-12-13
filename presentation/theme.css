@@ -69,7 +69,7 @@ html, body, .reveal-viewport {
 /* gradient headings drawn as SVG text: crisp on screen and in the PDF */
 .gtext { display: block; overflow: visible; height: auto; width: 1000px; }
 .gtext text { font-family: "Inter", system-ui, sans-serif; font-weight: 800; letter-spacing: -0.025em; }
-.gtext.h1g text { font-size: 92px; }
+.gtext.h1g { width: 1020px; } .gtext.h1g text { font-size: 92px; }
 .gtext.h2g text { font-size: 64px; }
 
 /* shared card look */
