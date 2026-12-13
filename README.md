@@ -11,7 +11,7 @@ Final version of **Practical Assignment 2: Python Budget Manager**, built by rev
 | `members/<name>/` | Each member's **original** Assignment 2 code (part 1 + part 2), unchanged |
 | `comparison/` | Side-by-side comparison of all versions and the reasoning for what we kept |
 | `final/` | **The final deliverable**: the combined, improved budget manager |
-| `presentation/` | Slides, speaker notes and demo script (6 minutes) |
+| `presentation/` | Slides, speaker notes and the presentation script (5 minutes) |
 
 ## Workflow
 

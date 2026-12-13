@@ -242,12 +242,9 @@ section.present .bar { width: var(--w); }
 .narrow td:first-child { color: var(--text); white-space: nowrap; }
 .backup { box-sizing: border-box; width: 100%; margin: 0; font-family: var(--mono); font-size: 14px; line-height: 1.5; color: #dbe4ff; background: var(--term); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; white-space: pre; overflow: hidden; box-shadow: none; }
 
-/* ---------- current speaker, bottom left of every slide (also in the PDF) ---------- */
-.reveal .slides section[data-speaker]::after {
-  content: "● " attr(data-speaker); position: absolute; left: 56px; bottom: 8px;
-  font-size: 14px; font-weight: 600; color: var(--muted); letter-spacing: .1em; text-transform: uppercase;
-}
-.reveal .slides section[data-speaker="Q&A"]::after { content: none; }
+/* ---------- items that appear by themselves, one after another (delays set in index.html) ---------- */
+.reveal section .a-in { opacity: 0; }
+.reveal section.present .a-in { animation: rise .55s cubic-bezier(.2,.8,.2,1) both; }
 
 /* ---------- reveal chrome ---------- */
 .reveal .progress { height: 4px; color: var(--teal); background: rgba(255,255,255,.06); }

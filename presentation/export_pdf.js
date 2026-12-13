@@ -23,7 +23,7 @@ const path = require('path');
   for (let i = 0; i < total; i++) {
     const { h, v } = slides[i];
     await page.evaluate(([h, v]) => Reveal.slide(h, v, 99), [h, v]);
-    await page.waitForTimeout(1500); // let the animations finish
+    await page.waitForTimeout(2200); // let the animations finish
     if (await page.evaluate(() => !!document.querySelector('.present.rec-slide'))) {
       // a PDF can't play the video: show it paused on the full check output (step 1)
       await page.evaluate(() => window.demoPlayer.seek(15).then(() => window.demoPlayer.pause()));

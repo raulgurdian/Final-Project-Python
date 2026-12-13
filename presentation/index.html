@@ -14,7 +14,7 @@
 <div class="slides">
 
 <!-- ============ 0 · TITLE ============ -->
-<section class="title-slide" data-speaker="Raul" data-time="0">
+<section class="title-slide" data-time="10">
   <div class="glow g1"></div><div class="glow g2"></div>
   <p class="kicker">Practical Assignment 2 · Group presentation</p>
   <h1>Budget Manager<br><svg class="gtext h1g" viewBox="0 0 1000 96" role="img" aria-label="Final Version"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".5" stop-color="#60a5fa"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><text x="0" y="78" fill="url(#g1)">Final Version</text></svg></h1>
@@ -26,35 +26,35 @@
   </div>
   <p class="team">Alifa · Eric · Leo · Nicolas · Pablo · Raul</p>
   <aside class="notes">
-    RAUL (not timed: say it while walking up).
+    TITLE · 10 s (say it while the title is up)
     "Good morning. We are Alifa, Eric, Leo, Nicolas, Pablo and Raul, and this is the final version of our budget manager."
   </aside>
 </section>
 
 <!-- ============ 1 · INTRO ============ -->
-<section data-speaker="Raul" data-time="25">
+<section data-time="30">
   <p class="kicker"><span class="num">01</span> The short answer</p>
   <h2>We kept the <span class="hl">clearest</span> design<br>and added the best idea from each member.</h2>
   <ol class="steps">
-    <li class="fragment fade-up"><i>1</i><b>Collect</b><span>all six versions in one repo</span></li>
-    <li class="fragment fade-up"><i>2</i><b>Test</b><span>every version's own tests</span></li>
-    <li class="fragment fade-up"><i>3</i><b>Stress</b><span>one shared file with 17 errors</span></li>
-    <li class="fragment fade-up"><i>4</i><b>Choose</b><span>a base version</span></li>
-    <li class="fragment fade-up"><i>5</i><b>Merge</b><span>the best idea of each member</span></li>
+    <li class="a-in"><i>1</i><b>Collect</b><span>all six versions in one repo</span></li>
+    <li class="a-in"><i>2</i><b>Test</b><span>every version's own tests</span></li>
+    <li class="a-in"><i>3</i><b>Stress</b><span>one shared file with 17 errors</span></li>
+    <li class="a-in"><i>4</i><b>Choose</b><span>a base version</span></li>
+    <li class="a-in"><i>5</i><b>Merge</b><span>the best idea of each member</span></li>
   </ol>
-  <div class="outcome fragment fade-up">
+  <div class="outcome a-in">
     <span>Result</span><b>17 / 17</b> broken rows caught <i>·</i> <b>83</b> tests <i>·</i> runs on any laptop with Python 3.10+
   </div>
   <aside class="notes">
-    RAUL · 25 s
-    "Our answer first: we kept the clearest of the six designs, Pablo's, and added the best idea from each of the others.
-    [click x5] We collected all six versions in one GitHub repo, ran every version's tests, then ran all six on the same file with 17 errors.
-    That told us which base to choose and what to merge. Eric will show what we found."
+    01 · 30 s (the boxes appear by themselves)
+    "Our answer first: we kept the clearest of the six designs and added the best idea from each member.
+    We put all six versions in one repository, ran each one's own tests, then ran all six on one shared file with 17 errors.
+    That told us which version to build on, and what to take from the others."
   </aside>
 </section>
 
 <!-- ============ 2 · COMPARISON ============ -->
-<section data-speaker="Eric" data-time="50">
+<section data-time="30">
   <p class="kicker"><span class="num">02</span> How we compared</p>
   <h2>Every version passed its own tests.<br><span class="muted">A shared file showed the differences.</span></h2>
   <div class="split">
@@ -75,17 +75,16 @@
     </div>
   </div>
   <aside class="notes">
-    ERIC · 50 s
-    "All six versions passed their own tests, so tests alone could not tell them apart.
-    So we built one file where every row breaks exactly one rule: a wrong date format, 'Expense' with a capital E, a negative amount, a decimal comma, three decimals, a duplicate id, a fake currency, and so on. Seventeen errors, one valid row.
-    The bars show how many each version caught. Mine caught all 17, Pablo's 16, Raul's 15.
-    [click] The good news: [click] all six had made the same core decision on their own: flag bad data, never silently fix it.
-    [click] The surprise: one extra comma in a row stopped three of the six versions completely. Raul, why did we not pick the top scorer?"
+    02 · 30 s (3 clicks, one per card on the right)
+    "Every version passed its own tests, so tests alone could not tell them apart.
+    [click] So we made one file where each row breaks exactly one rule: a wrong date, a capital E, a decimal comma, a duplicate id. The bars show how many each caught.
+    [click] All six already agreed on the core idea: flag bad data, never fix it silently.
+    [click] But one extra comma in a row stopped three versions completely."
   </aside>
 </section>
 
 <!-- ============ 3 · WHY PABLO ============ -->
-<section data-speaker="Raul" data-time="35">
+<section data-time="30">
   <p class="kicker"><span class="num">03</span> Choosing the base</p>
   <h2>The best base wasn't the biggest.</h2>
   <div class="versus">
@@ -94,7 +93,7 @@
       <div class="vstat"><b>1,875</b><span>lines of code</span></div>
       <div class="vstat"><b>17/17</b><span>rows caught</span></div>
       <div class="vstat"><b>11</b><span>commands</span></div>
-      <p class="vnote">Most complete, but too much to explain in 6 minutes</p>
+      <p class="vnote">Most complete, but too much to explain in 5 minutes</p>
     </div>
     <div class="vs">vs</div>
     <div class="vcard chosen">
@@ -107,72 +106,73 @@
     </div>
   </div>
   <aside class="notes">
-    RAUL · 35 s
-    "Eric's version was the most complete, with 17 out of 17, but it is almost 1,900 lines and eleven commands. You could not explain it in six minutes, and not everyone in the group could defend it.
-    Pablo's caught 16 of 17, is three and a half times smaller, and has five modules with one job each. The one error it missed was a one-line fix.
-    So we chose clarity, and then made it stronger with ideas from everyone else. Leo will walk you through the design."
+    03 · 30 s
+    "The top scorer was Eric's version, with all 17. But it is almost 1,900 lines and eleven commands: too much to explain in five minutes, and too much for the whole group to defend.
+    Pablo's caught 16 of 17, is three and a half times smaller, and has five modules with one job each. Its one miss was a one-line fix.
+    So we chose clarity, and then made it stronger."
   </aside>
 </section>
 
 <!-- ============ 4 · DESIGN ============ -->
-<section data-speaker="Leo" data-time="50">
+<section data-time="30">
   <p class="kicker"><span class="num">04</span> Software design</p>
   <h2>Five modules. One job each. Rules written once.</h2>
   <div class="flow">
     <div class="node file">transactions<br>.csv</div>
     <div class="arrow"></div>
-    <div class="node fragment fade-in" data-fragment-index="1"><code>storage.py</code><span>reads every value as text</span></div>
-    <div class="arrow fragment fade-in" data-fragment-index="1"></div>
-    <div class="node key fragment fade-in" data-fragment-index="2"><code>validation.py</code><span>every rule, in one place</span></div>
-    <div class="arrow fragment fade-in" data-fragment-index="3"></div>
-    <div class="node fragment fade-in" data-fragment-index="3"><code>analysis.py</code><span>pandas: DataFrame in, DataFrame out</span></div>
-    <div class="arrow fragment fade-in" data-fragment-index="4"></div>
-    <div class="node fragment fade-in" data-fragment-index="4"><code>cli.py</code><span>commands + menu, only prints</span></div>
+    <div class="node a-in" data-fragment-index="1"><code>storage.py</code><span>reads every value as text</span></div>
+    <div class="arrow a-in" data-fragment-index="1"></div>
+    <div class="node key a-in" data-fragment-index="2"><code>validation.py</code><span>every rule, in one place</span></div>
+    <div class="arrow a-in" data-fragment-index="3"></div>
+    <div class="node a-in" data-fragment-index="3"><code>analysis.py</code><span>pandas: DataFrame in, DataFrame out</span></div>
+    <div class="arrow a-in" data-fragment-index="4"></div>
+    <div class="node a-in" data-fragment-index="4"><code>cli.py</code><span>commands + menu, only prints</span></div>
   </div>
-  <div class="branch fragment fade-up" data-fragment-index="2">
+  <div class="branch a-in" data-fragment-index="2">
     <div class="node small"><code>services.py</code><span>add · undo</span></div>
     <p>typed input goes through the <b>same</b> <code>validation.py</code>, so the menu and a file can never disagree</p>
   </div>
-  <div class="chips fragment fade-up" data-fragment-index="5">
+  <div class="chips a-in" data-fragment-index="5">
     <span>read-only analysis: the file is never changed</span>
     <span>currencies are never added together</span>
     <span>tests call the functions directly</span>
   </div>
   <aside class="notes">
-    LEO · 50 s
-    "The data flows left to right. [click] storage reads the CSV, and reads every value as text, so pandas cannot turn 007 into 7 or the word NA into an empty value.
-    [click] validation holds every rule, once. Typed input from add goes through the same rules as a file, so they can never disagree.
-    [click] analysis is pure pandas: a DataFrame goes in, a new DataFrame comes out. It never prints and never touches files.
-    [click] cli is the only part that talks to the user.
-    [click] Because of this split, the analysis never changes your file, currencies are never mixed, and we can test every calculation directly. Nicolas will show what we added."
+    04 · 30 s (the diagram builds by itself)
+    "The data flows left to right. storage reads the file and keeps every value as text, so nothing changes by accident.
+    validation holds every rule, once, and what you type in the menu goes through the same rules as the file.
+    analysis is pure pandas: a table goes in, a new table comes out. cli is the only part that talks to the user.
+    So the file is never changed, and every calculation can be tested."
   </aside>
 </section>
 
 <!-- ============ 5 · MERGED ============ -->
-<section data-speaker="Nicolas" data-time="30">
+<section data-time="30">
   <p class="kicker"><span class="num">05</span> Combining the strongest elements</p>
   <h2>One idea from every member.</h2>
   <div class="grid6">
-    <div class="who-card base fragment fade-up"><b>Pablo</b><span>the base: structure, validation, pandas analysis</span></div>
-    <div class="who-card fragment fade-up"><b>Eric</b><span>IDs must look like <code>T001</code> · messages that say what to fix</span></div>
-    <div class="who-card fragment fade-up"><b>Raul</b><span><code>check</code> command · exit codes for scripts</span></div>
-    <div class="who-card fragment fade-up"><b>Nicolas</b><span>numbered menu that reuses the commands</span></div>
-    <div class="who-card fragment fade-up"><b>Leo</b><span>one function builds every transaction</span></div>
-    <div class="who-card fragment fade-up"><b>Alifa</b><span>installable <code>budget</code> command</span></div>
+    <div class="who-card base a-in"><b>Pablo</b><span>the base: structure, validation, pandas analysis</span></div>
+    <div class="who-card a-in"><b>Eric</b><span>IDs must look like <code>T001</code> · messages that say what to fix</span></div>
+    <div class="who-card a-in"><b>Raul</b><span><code>check</code> command · exit codes for scripts</span></div>
+    <div class="who-card a-in"><b>Nicolas</b><span>numbered menu that reuses the commands</span></div>
+    <div class="who-card a-in"><b>Leo</b><span>one function builds every transaction</span></div>
+    <div class="who-card a-in"><b>Alifa</b><span>installable <code>budget</code> command</span></div>
   </div>
-  <div class="result fragment zoom-in">
+  <div class="result a-in">
     <div><small>rows caught</small><b>16 → 17<em>/17</em></b></div>
     <div><small>tests</small><b>69 → 83</b></div>
   </div>
   <aside class="notes">
-    NICOLAS · 30 s
-    "Pablo's version is the base. [click x5] From Eric we took the ID rule, which fixed the one error Pablo's missed, and his clearer messages. From Raul, a check command with exit codes. From me, the numbered menu. Leo's single function for building transactions and Alifa's installable command were already part of Pablo's design.
-    [click] Result: all 17 errors caught, and 83 tests instead of 69."
+    05 · 30 s (the cards appear by themselves)
+    "Pablo's version is the base. From Eric we took the ID rule, which fixed the one error Pablo's missed, and messages that say what to fix.
+    From Raul, the check command with exit codes. From Nicolas, the numbered menu.
+    Leo's single function for building transactions and Alifa's installable command were already part of the design.
+    Result: all 17 errors caught, and 83 tests instead of 69."
   </aside>
 </section>
 
 <!-- ============ 6 · DECISIONS ============ -->
-<section data-speaker="Nicolas" data-time="25">
+<section data-time="20">
   <p class="kicker"><span class="num">06</span> Key decisions &amp; trade-offs</p>
   <h2>Every choice has a cost. We wrote it down.</h2>
   <table class="decisions">
@@ -185,13 +185,17 @@
     </tbody>
   </table>
   <aside class="notes">
-    NICOLAS · 25 s
-    "[click] If an id appears twice, we exclude both, because nothing says which one is real. [click] We reject 'Expense' with a capital E, but the message says exactly what to change. [click] With a category filter, the share is divided by all expenses of the period, otherwise it would always be 100 percent. [click] And we never add currencies together. Every decision has its cost written in our decision log. Alifa, what went wrong along the way?"
+    06 · 20 s (4 clicks, one per row)
+    "Every choice had a cost, and we wrote it down.
+    [click] If an id appears twice, we exclude both copies.
+    [click] 'Expense' with a capital E is rejected, but explained.
+    [click] A share is divided by all expenses, or it would always be 100 percent.
+    [click] And we never add euros and dollars together."
   </aside>
 </section>
 
 <!-- ============ 7 · CHALLENGES ============ -->
-<section data-speaker="Alifa" data-time="55">
+<section data-time="30">
   <p class="kicker"><span class="num">07</span> Challenges &amp; lessons learned</p>
   <h2>What broke, and what it taught us.</h2>
   <div class="lessons">
@@ -218,16 +222,16 @@
   </div>
   <div class="legend"><span class="l-prob">problem</span><span class="l-fix">how we fixed it</span><span class="l-learn">lesson</span></div>
   <aside class="notes">
-    ALIFA · 55 s
-    "[click] Our biggest surprise: a single extra comma in one row stopped three of our six versions, mine included. The fix, from Pablo's version, is to read every row as text with spare columns and report that row instead of stopping. Lesson: test with messy data, not just clean data.
-    [click] Second: all six versions passed their own tests, but they still disagreed. Tests only check what you thought of, so a shared test file was what showed the differences.
-    [click] Third, we disagreed on 'eur' in lowercase. Two versions quietly fixed it. We chose to reject it, but with a message that says exactly what to change.
-    [click] And with six codebases, we decided with evidence, in a written comparison, not by who wrote the most code. Pablo will show it working."
+    07 · 30 s (4 clicks, one per card)
+    [click] "One extra comma stopped three of our six versions. Lesson: test with messy data, not only clean data.
+    [click] All versions passed their own tests, yet they disagreed: tests only check what you thought of.
+    [click] We argued about fixing 'eur' to 'EUR'. We chose to reject it with a clear message: a clear error beats a silent fix.
+    [click] And with six codebases, we decided with evidence, not by who wrote the most code."
   </aside>
 </section>
 
 <!-- ============ 8 · DEMO (video of the real program, 60 s) ============ -->
-<section data-speaker="Pablo" data-time="70" class="rec-slide">
+<section data-time="65" class="rec-slide">
   <div class="demo-head">
     <div>
       <p class="kicker"><span class="num">08</span> Demo</p>
@@ -244,17 +248,18 @@
     <div id="demo-player"></div>
   </div>
   <aside class="notes">
-    PABLO · 70 s. The video starts by itself when this slide opens and lasts 60 s. Talk over it; the labels at the top light up with each step. Click the video to pause it (do not press Space: that goes to the next slide).
-    STEP 1 (0:00, check on the 17-error file): "We give it a file with 17 deliberate mistakes. It lists every broken row, with every rule it breaks, and never changes the file. The exit code is 3, so a script knows there were bad rows."
-    STEP 2 (0:18, summary for October, food): "Here we filter on food. Food is 17 percent of October's euro spending, not 100 percent, because we divide by all of that month's expenses. Euros and dollars are never added together."
-    STEP 3 (0:36, the menu): "The menu uses the same rules. We add 18.50 for food and list it. Now we type 18,50 with a comma: it's rejected, and the message says why, it could mean 18.50 or 1850."
-    Then press RIGHT for the takeaway.
-    If the professor asks to see it live: the terminal is ready with presentation/demo/run_demo.py (see DEMO_SCRIPT.md); press Enter for each step.
+    08 · 65 s (the video starts by itself and lasts 60 s; the labels above it light up with each step)
+    Intro, 5 s: "Here is the final version running: a recording of the real program."
+    0:00 CHECK: "We give it a file with 17 deliberate mistakes. It lists every broken row with every rule it breaks, and never changes the file. Exit code 3 tells a script there were bad rows."
+    0:18 SHARE: "We filter on food. Food is 17 percent of October's euro spending, not 100 percent, because we divide by all of that month's expenses. Euros and dollars are never added together."
+    0:36 MENU: "The menu uses the same rules. We add 18.50 for food and list it. Now 18,50 with a comma: it is rejected, and the message says why: it could mean 18.50 or 1850."
+    When it ends, press RIGHT. To pause, click the video (Space would go to the next slide).
+    If asked to see it live: presentation/demo/run_demo.py, see PRESENTATION_SCRIPT.md.
   </aside>
 </section>
 
 <!-- ============ 9 · CLOSE ============ -->
-<section class="title-slide close" data-speaker="Pablo" data-time="15">
+<section class="title-slide close" data-time="15">
   <div class="glow g1"></div><div class="glow g2"></div>
   <p class="kicker"><span class="num">09</span> Takeaway</p>
   <h2 class="big">Clear design first.<br><svg class="gtext h2g" viewBox="0 0 1000 72" role="img" aria-label="Then everyone's best idea."><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".5" stop-color="#60a5fa"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><text x="0" y="55" fill="url(#g2)">Then everyone's best idea.</text></svg></h2>
@@ -265,19 +270,19 @@
   </div>
   <p class="team">Thank you · Questions?<br><small>github.com/raulgurdian/Final-Project-Python</small></p>
   <aside class="notes">
-    PABLO · 15 s
-    "To sum up: we chose the clearest design, made it stronger with one idea from every member, and it now catches all 17 errors with 83 tests. Thank you, we are happy to take questions."
+    09 · 15 s
+    "To sum up: clear design first, then everyone's best idea. It catches all 17 errors and passes 83 tests. Thank you, we are happy to take questions."
   </aside>
 </section>
 
 <!-- ============ APPENDIX ============ -->
-<section class="appendix-cover" data-speaker="Q&A" data-time="0">
+<section class="appendix-cover" data-time="0">
   <p class="kicker">Appendix</p>
   <h2>Backup slides for questions</h2>
   <ol class="toc"><li>Full comparison</li><li>Exit codes</li><li>What we did not merge</li><li>Demo backup output</li></ol>
 </section>
 
-<section class="appendix" data-speaker="Q&A" data-time="0">
+<section class="appendix" data-time="0">
   <p class="kicker">A1 · Full comparison</p>
   <table class="dense">
     <thead><tr><th></th><th>Alifa</th><th>Eric</th><th>Leo</th><th>Nicolas</th><th>Pablo</th><th>Raul</th></tr></thead>
@@ -294,7 +299,7 @@
   <p class="foot">Leo's and Nicolas's versions accept wrong case on purpose (it is in their design notes). Full reasoning: comparison/comparison.md</p>
 </section>
 
-<section class="appendix" data-speaker="Q&A" data-time="0">
+<section class="appendix" data-time="0">
   <p class="kicker">A2 · Exit codes</p>
   <table class="dense narrow">
     <thead><tr><th>Code</th><th>Meaning</th></tr></thead>
@@ -307,7 +312,7 @@
   </table>
 </section>
 
-<section class="appendix" data-speaker="Q&A" data-time="0">
+<section class="appendix" data-time="0">
   <p class="kicker">A3 · What we did not merge, and why</p>
   <table class="dense narrow">
     <thead><tr><th>Feature</th><th>From</th><th>Why not</th></tr></thead>
@@ -320,7 +325,7 @@
   </table>
 </section>
 
-<section class="appendix" data-speaker="Q&A" data-time="0">
+<section class="appendix" data-time="0">
   <p class="kicker">A4 · Demo backup output</p>
   <pre class="backup">$ python -m budget_manager --file data/invalid_every_rule.csv check
 data/invalid_every_rule.csv: 18 rows read, 1 valid, 17 invalid
@@ -365,6 +370,10 @@ currency category  spent  total_expenses  share_pct
     pdfSeparateFragments: false,
     plugins: [RevealNotes]
   });
+
+  // Slides 1, 4 and 5: items appear one after another by themselves (no clicks needed)
+  document.querySelectorAll('.reveal .slides > section').forEach(sec =>
+    sec.querySelectorAll('.a-in').forEach((el, i) => { el.style.animationDelay = (0.15 + i * 0.1) + 's'; }));
 
   // The demo video: created on first visit, resumes when you come back, pauses when you leave.
   // The labels above it light up with the markers in the recording (one per step).
