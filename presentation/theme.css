@@ -276,3 +276,23 @@ html, body, .reveal-viewport {
 .gtext text { font-family: "Inter", system-ui, sans-serif; font-weight: 800; letter-spacing: -0.025em; }
 .gtext.h1g { width: 1000px; } .gtext.h1g text { font-size: 92px; }
 .gtext.h2g { width: 1000px; } .gtext.h2g text { font-size: 64px; }
+
+/* ---------- 08 recorded demo (vertical slide under the live demo) ---------- */
+.hint { position: absolute; bottom: 6px; right: 120px; font-size: 14px; color: var(--muted); opacity: .7; margin: 0; }
+.term.rec { width: 100%; }
+#demo-player { background: #070b16; }
+#demo-player .ap-wrapper, #demo-player .ap-player { background: #070b16 !important; }
+.asciinema-player-theme-deck {
+  --term-color-foreground: #e5e7eb;
+  --term-color-background: #070b16;
+  --term-color-0: #1f2937; --term-color-1: #f87171; --term-color-2: #34d399; --term-color-3: #fbbf24;
+  --term-color-4: #60a5fa; --term-color-5: #a78bfa; --term-color-6: #2dd4bf; --term-color-7: #e5e7eb;
+  --term-color-8: #6b7280; --term-color-9: #fca5a5; --term-color-10: #6ee7b7; --term-color-11: #fde68a;
+  --term-color-12: #93c5fd; --term-color-13: #c4b5fd; --term-color-14: #5eead4; --term-color-15: #ffffff;
+}
+.reveal .slides section.stack { padding: 0; }
+.reveal .slides > section.stack { padding: 0; }
+.reveal .slides > section.stack > section { flex-direction: column; justify-content: center; padding-top: 0; padding-bottom: 44px; }
+.rec-slide .kicker { margin-bottom: 12px; }
+#demo-player { height: 556px; display: flex; justify-content: center; }
+#demo-player .ap-wrapper { width: 100%; height: 100%; }

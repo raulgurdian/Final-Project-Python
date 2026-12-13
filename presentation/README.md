@@ -3,8 +3,9 @@
 | File | What it is |
 |---|---|
 | `index.html` | The deck. Open it in Chrome, Edge or Firefox. It works **offline**: reveal.js and the fonts are in `lib/`. |
-| `Budget_Manager_Final_Presentation.pdf` | The same 15 slides as a PDF, for Blackboard |
-| `DEMO_SCRIPT.md` | What to type in the live demo, what to say, and a fallback plan |
+| `Budget_Manager_Final_Presentation.pdf` | The same 16 slides as a PDF (the recorded demo as a still page), for Blackboard |
+| `DEMO_SCRIPT.md` | The live demo step by step: what to press, what to say, and the fallback |
+| `demo/` | The one-key demo runner (`run_demo.py`) and the recording that plays under slide 8 |
 | `export_pdf.js` | Rebuilds the PDF after you edit the slides |
 
 ## Time plan (360 seconds)
@@ -19,7 +20,7 @@
 | 5 | One idea from every member | 30 s | Nicolas |
 | 6 | Key decisions and trade-offs | 25 s | Nicolas |
 | 7 | Challenges and lessons learned | 55 s | Alifa |
-| 8 | Live demo | 70 s | Pablo |
+| 8 | Live demo (↓ = recorded backup) | 70 s | Pablo |
 | 9 | Takeaway, thank you | 15 s | Pablo |
 | | Buffer | 5 s | |
 | | **Total** | **360 s** | |
@@ -37,7 +38,7 @@ Slides A1–A4 after the takeaway are **backup for questions** and are not prese
 | Software design and justification | 4 (design), 6 (decisions with their costs) |
 | Compare the alternatives, explain why we selected or improved one version | 2 (comparison), 3 (why Pablo's), 5 (what we merged), A1, A3 |
 | Challenges and lessons learned | 7 |
-| Brief live demonstration | 8, with A4 as backup |
+| Brief live demonstration | 8, with the recording under it (↓) and A4 as backup |
 
 ## Presenting
 
@@ -45,6 +46,7 @@ Slides A1–A4 after the takeaway are **backup for questions** and are not prese
 |---|---|
 | `→` / `Space` / clicker | next step (bullets appear one by one) |
 | `←` | back |
+| `↓` | on slide 8 only: the recorded demo (plays by itself; `Space` pauses) |
 | `S` | **speaker view**: your script, the next slide and a timer in a separate window |
 | `F` | full screen |
 | `Esc` / `O` | overview of all slides |

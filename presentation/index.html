@@ -6,6 +6,7 @@
 <title>Budget Manager · Final Version · Group Presentation</title>
 <link rel="stylesheet" href="lib/reset.css">
 <link rel="stylesheet" href="lib/reveal.css">
+<link rel="stylesheet" href="lib/asciinema-player/asciinema-player.css">
 <link rel="stylesheet" href="theme.css">
 </head>
 <body>
@@ -225,28 +226,45 @@
   </aside>
 </section>
 
-<!-- ============ 8 · DEMO ============ -->
+<!-- ============ 8 · DEMO (↓ = recorded backup) ============ -->
+<section>
 <section data-speaker="Pablo" data-time="70">
   <p class="kicker"><span class="num">08</span> Live demo</p>
   <h2>Three things to watch.</h2>
   <div class="term">
     <div class="term-bar"><i></i><i></i><i></i><span>final/ — terminal</span></div>
     <div class="term-body">
-      <div class="cmd fragment fade-in"><span class="ps">$</span> python -m budget_manager --file data/invalid_every_rule.csv check
+      <div class="cmd"><span class="ps">$</span> python -m budget_manager --file data/invalid_every_rule.csv check
         <p class="out">→ all <b>17</b> broken rows, each with every rule it breaks · exit code <b>3</b></p></div>
-      <div class="cmd fragment fade-in"><span class="ps">$</span> python -m budget_manager --file data/sample_transactions.csv summary --month 2026-10 --category food
+      <div class="cmd"><span class="ps">$</span> python -m budget_manager --file data/sample_transactions.csv summary --month 2026-10 --category food
         <p class="out">→ food = <b>17.06%</b> of October EUR expenses, not 100%</p></div>
-      <div class="cmd fragment fade-in"><span class="ps">$</span> python -m budget_manager --file demo.csv
+      <div class="cmd"><span class="ps">$</span> python -m budget_manager --file demo.csv
         <p class="out">→ menu: add <b>18.50 food</b>, list it · then try <b>18,50</b> and see the message</p></div>
     </div>
   </div>
   <aside class="notes">
-    PABLO · 70 s (switch to the terminal; full script in presentation/DEMO_SCRIPT.md)
-    1. check on the 17-error file: "Every broken row, with every rule it breaks. The file is untouched, and the exit code is 3, so a script knows there were bad rows."
-    2. summary for October, food: "Food is 17 percent of October's euro spending, not 100 percent, because the share is divided by all of that month's expenses."
-    3. menu: add 18.50, food, then list: "The same rules as the commands." Then add 18,50: "It is rejected, and it tells you why: 18,50 could mean 18.50 or 1850."
-    If anything fails: the appendix slide 'Demo backup' has the real output.
+    PABLO · 70 s. The runner is already waiting in the terminal (presentation/demo/run_demo.py; full script in DEMO_SCRIPT.md).
+    Say "Let's see it running", then Alt+Tab / Cmd+Tab to the terminal.
+    ENTER, step 1, check: "Every broken row, with every rule it breaks. The file is untouched, and exit code 3 tells a script there were bad rows."
+    ENTER, step 2, summary: "Food is 17 percent of October's euro spending, not 100 percent, because we divide by all of that month's expenses."
+    ENTER, step 3, menu: type 1, 18.50, Enter, food, Enter, Enter, then 2 to list: "The same rules as the commands." Then 1, 18,50, Enter, food, Enter, Enter: "Rejected, and it tells you why: 18,50 could mean 18.50 or 1850." Then 0.
+    ENTER, switch back to the slides, press RIGHT for the takeaway.
+    If anything fails: come back here and press DOWN. The recording of this exact run plays by itself.
   </aside>
+  <p class="hint">↓ recorded run, if the live demo fails</p>
+</section>
+<section data-speaker="Pablo" data-time="0" class="rec-slide">
+  <p class="kicker"><span class="num">08</span> Demo · recorded run of the final version</p>
+  <div class="term rec">
+    <div class="term-bar"><i></i><i></i><i></i><span>final/ — recorded with the real program</span></div>
+    <div id="demo-player"></div>
+  </div>
+  <aside class="notes">
+    BACKUP ONLY: use if the live demo fails. It starts playing by itself (Space = pause/play, the bar at the bottom = jump).
+    Narrate the same three points while it plays: 1) all 17 broken rows, exit code 3; 2) food is 17.06% of October EUR, not 100%; 3) the menu adds 18.50, then rejects 18,50 with the reason.
+    Then press RIGHT to go to the takeaway.
+  </aside>
+</section>
 </section>
 
 <!-- ============ 9 · CLOSE ============ -->
@@ -340,6 +358,8 @@ currency category  spent  total_expenses  share_pct
 
 <script src="lib/reveal.js"></script>
 <script src="lib/plugin/notes/notes.js"></script>
+<script src="lib/asciinema-player/asciinema-player.min.js"></script>
+<script src="demo/demo-cast.js"></script>
 <script>
   Reveal.initialize({
     hash: true,
@@ -359,6 +379,23 @@ currency category  spent  total_expenses  share_pct
     pdfSeparateFragments: false,
     plugins: [RevealNotes]
   });
+
+  // The recorded demo: created on first visit, plays while its slide is shown, pauses when you leave.
+  let demoPlayer = null;
+  function onSlide(slide) {
+    const onRec = slide.classList.contains('rec-slide');
+    if (onRec && !demoPlayer) {
+      demoPlayer = AsciinemaPlayer.create({ data: window.DEMO_CAST }, document.getElementById('demo-player'), {
+        fit: 'both', idleTimeLimit: 1.5, speed: 1.25, terminalFontFamily: "'JetBrains Mono', monospace",
+        theme: 'deck', controls: true, autoPlay: true, preload: true
+      });
+      window.demoPlayer = demoPlayer;
+    } else if (demoPlayer) {
+      onRec ? demoPlayer.play() : demoPlayer.pause();
+    }
+  }
+  Reveal.on('ready', e => onSlide(e.currentSlide));
+  Reveal.on('slidechanged', e => onSlide(e.currentSlide));
 </script>
 </body>
 </html>
