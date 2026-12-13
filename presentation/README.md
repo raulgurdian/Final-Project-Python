@@ -4,9 +4,10 @@
 |---|---|
 | `index.html` | The deck. Open it in Chrome, Edge or Firefox. It works **offline**: reveal.js and the fonts are in `lib/`. |
 | `Group_Budget_Manager_Presentation.pdf` | The same 15 slides as a PDF (the demo video as a still page), for Blackboard |
+| `Group_Budget_Manager_Presentation.pptx` | The same deck for PowerPoint: editable text, speaker notes, and the demo as an embedded video (click it to play) |
 | `Presentation_Script.pdf` | The whole talk as a PDF, to share with the group or print |
 | `PRESENTATION_SCRIPT.md` | The same script as text (edit this one): what to say on each slide, timing, clicks, and the live run if someone asks |
-| `demo/` | The demo video played on slide 8 (`demo.cast`), the script that records it, and the one-key live runner (`run_demo.py`) |
+| `demo/` | The demo video: `demo.mp4` (plays anywhere) and `demo.cast` (played by the HTML deck), the script that records it, and the one-key live runner (`run_demo.py`) |
 | `export_pdf.js` | Rebuilds the PDF after you edit the slides |
 
 ## Time plan (5 minutes)
